@@ -7,10 +7,10 @@ import "./index.css";
  */
 
 // 스웨거에 명시된 서버 주소 (API가 실제 동작하는 본체입니다)
-const BASE_URL = "";
+const BASE_URL = "https://congachu.dev";
 
 // 본인의 학번! (나만의 데이터를 구분하기 위한 열쇠입니다)
-const STUDENT_CODE = "";
+const STUDENT_CODE = "20261038";
 
 const todoApi = {
   // 1. 할 일 조회 (GET /api/todos)
@@ -21,7 +21,10 @@ const todoApi = {
      * 1. fetch(`${BASE_URL}/api/todos?code=${STUDENT_CODE}`)
      * 2. 응답받은 JSON 데이터를 반환하세요.
      */
-    return [];
+    const response = await fetch(`${BASE_URL}/api/todos?code=${STUDENT_CODE}`);
+    const data = await response.json();
+    return data;
+    // return [];
   },
 
   // 2. 할 일 생성 (POST /api/todos)
@@ -33,7 +36,14 @@ const todoApi = {
      * 2. headers에 "Content-Type": "application/json" 설정
      * 3. body에 JSON.stringify({ content: content }) 설정
      */
-    return null;
+    const response = await fetch(`${BASE_URL}/api/todos?code=${STUDENT_CODE}`, {
+      method: "POST",
+      headers: {  "Content-Type": "application/json" },
+      body: JSON.stringify({ content: content }),
+    });
+    const data = await response.json();
+    return data;
+    // return null;
   },
 
   // 3. 할 일 상태 변경 (POST /api/todos/{id})
@@ -43,7 +53,13 @@ const todoApi = {
      * TODO: 특정 할 일의 완료 여부(completed)를 업데이트하는 코드를 작성하세요.
      * URL에 id를 포함시키고, body에 변경할 상태를 담아 보내세요.
      */
-    return null;
+    const response = await fetch(`${BASE_URL}/api/todos/${id}?code=${STUDENT_CODE}`, {
+      method: "POST",
+      headers: {  "Content-Type": "application/json" },
+      body: JSON.stringify({ completed: completed }),
+    });
+    const data = await response.json();
+    return data;
   },
 
   // 4. 할 일 삭제 (DELETE /api/todos/{id})
@@ -53,7 +69,15 @@ const todoApi = {
      * TODO: 특정 할 일을 서버에서 삭제하는 코드를 작성하세요.
      * method는 "DELETE"를 사용합니다.
      */
-    return null;
+    const response = await fetch(`${BASE_URL}/api/todos/${id}?code=${STUDENT_CODE}`, {
+      method: "DELETE",
+    });
+    await console.log(response);
+    // const data = await response.json();
+    // console.log(response);
+    // return data;
+    return response;
+    // return null;
   },
 };
 
