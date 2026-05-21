@@ -72,7 +72,7 @@ const todoApi = {
     const response = await fetch(`${BASE_URL}/api/todos/${id}?code=${STUDENT_CODE}`, {
       method: "DELETE",
     });
-    await console.log(response);
+    // await console.log(response);
     // const data = await response.json();
     // console.log(response);
     // return data;
